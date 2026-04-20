@@ -33,15 +33,37 @@ html {
 }
 
 .navbar .container {
+    position: relative;
+    min-height: 48px;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
 }
 
+.navbar .logo {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    perspective: 700px;
+}
+
 .navbar .logo img {
-    width: 72px;
+    width: 200px;
     height: auto;
     display: block;
+    transition: transform 0.7s ease;
+    transform-style: preserve-3d;
+}
+
+.navbar .logo:hover img,
+.navbar .logo:focus-within img {
+    transform: rotateY(360deg);
+}
+
+.navbar .main-menu {
+    padding-left: 120px;
 }
 
 .menu-toggle {
@@ -327,8 +349,8 @@ html {
 
 /* Home Content */
 .quick-info {
-    background: #111;
-    color: #fff;
+    background: #ffffff;
+    color: #000000;
 }
 
 .quick-info .container {
@@ -342,7 +364,7 @@ html {
 
 .quick-info div {
     padding: 26px 24px;
-    background: #111;
+    background: #f1f1f1;
 }
 
 .quick-info span,
@@ -359,7 +381,7 @@ html {
 
 .quick-info strong {
     display: block;
-    color: #fff;
+    color: #000000;
     font-size: 1.5rem;
 }
 
@@ -864,9 +886,15 @@ img {
     }
 
     .navbar .container {
+        min-height: 52px;
         flex-direction: row;
         flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 0;
+    }
+
+    .navbar .logo img {
+        width: 84px;
     }
 
     .menu-toggle {
@@ -878,6 +906,7 @@ img {
     .navbar .main-menu {
         display: none;
         width: 100%;
+        padding-left: 0;
         padding-top: 10px;
     }
 
