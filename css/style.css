@@ -889,12 +889,17 @@ img {
         min-height: 52px;
         flex-direction: row;
         flex-wrap: wrap;
-        justify-content: flex-end;
+        justify-content: space-between;
         gap: 0;
     }
 
+    .navbar .logo {
+        position: static;
+        transform: none;
+    }
+
     .navbar .logo img {
-        width: 84px;
+        width: 72px;
     }
 
     .menu-toggle {
